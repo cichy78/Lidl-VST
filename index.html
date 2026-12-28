@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0050AA" />
+  <title>Lidl Filialen</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #0c1624;
+      --bg-grad: none;
+      --surface: #142236;
+      --surface-border: #223756;
+      --header-bg: #0050AA;
+      --header-text: #ffffff;
+      --text: #f3f6fa;
+      --text-muted: #9eb0c9;
+      --accent: #FFF000;
+      --accent-text: #0b192c;
+      --danger: #E60A14;
+      --btn-sec-bg: rgba(255,255,255,0.08);
+      --btn-sec-text: #f3f6fa;
+      --nav-bg: #0f1b2d;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(0,0,0,0.28);
+      --backdrop: none;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. Lidl Light */
+    [data-theme="lidl-light"] {
+      --bg: #f1f4f9;
+      --surface: #ffffff;
+      --surface-border: #d8e0eb;
+      --header-bg: #0050AA;
+      --header-text: #ffffff;
+      --text: #111b2a;
+      --text-muted: #52627a;
+      --accent: #0050AA;
+      --accent-text: #FFF000;
+      --danger: #E60A14;
+      --btn-sec-bg: #eaf0f8;
+      --btn-sec-text: #0050AA;
+      --nav-bg: #ffffff;
+      --shadow: 0 2px 10px rgba(0,40,90,0.08);
+    }
+
+    /* 3. Apple iOS Glass */
+    [data-theme="apple-glass"] {
+      --bg: #dce8f7;
+      --bg-grad: linear-gradient(135deg, #c9dff8 0%, #f1f5fb 50%, #e4ecfa 100%);
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-border: rgba(255, 255, 255, 0.85);
+      --header-bg: rgba(0, 80, 170, 0.82);
+      --header-text: #ffffff;
+      --text: #1c1c1e;
+      --text-muted: #636366;
+      --accent: #007AFF;
+      --accent-text: #ffffff;
+      --danger: #FF3B30;
+      --btn-sec-bg: rgba(118, 118, 128, 0.14);
+      --btn-sec-text: #007AFF;
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --radius: 20px;
+      --shadow: 0 8px 24px rgba(0, 30, 80, 0.08);
+      --backdrop: blur(18px);
+    }
+
+    /* 4. Windows Vista Aero */
+    [data-theme="vista-aero"] {
+      --bg: #1e4b7a;
+      --bg-grad: linear-gradient(180deg, #1b4f8c 0%, #2d74b3 42%, #0f2f4f 100%);
+      --surface: rgba(235, 245, 255, 0.88);
+      --surface-border: rgba(120, 190, 255, 0.85);
+      --header-bg: linear-gradient(180deg, #5da4e6 0%, #2468b5 50%, #174b8c 51%, #1b5fa8 100%);
+      --header-text: #ffffff;
+      --text: #0b223d;
+      --text-muted: #355a80;
+      --accent: linear-gradient(180deg, #fff86b 0%, #ffd900 50%, #e6b800 100%);
+      --accent-text: #0b223d;
+      --danger: #cc1b1b;
+      --btn-sec-bg: linear-gradient(180deg, #f4f9ff 0%, #d4e6f9 100%);
+      --btn-sec-text: #0b223d;
+      --nav-bg: rgba(22, 62, 108, 0.92);
+      --radius: 10px;
+      --shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 6px 18px rgba(0,0,0,0.35);
+      --backdrop: blur(10px);
+    }
+
+    /* 5. Material You */
+    [data-theme="material-you"] {
+      --bg: #f6f2fa;
+      --surface: #ece6f0;
+      --surface-border: #d8cee2;
+      --header-bg: #21005d;
+      --header-text: #f3edff;
+      --text: #1d1b20;
+      --text-muted: #49454f;
+      --accent: #6750a4;
+      --accent-text: #ffffff;
+      --danger: #b3261e;
+      --btn-sec-bg: #eaddff;
+      --btn-sec-text: #21005d;
+      --nav-bg: #f3edf7;
+      --radius: 24px;
+      --shadow: 0 2px 8px rgba(33,0,93,0.08);
+    }
+
+    /* 6. Cyberpunk / Neon */
+    [data-theme="cyberpunk"] {
+      --bg: #070510;
+      --surface: #120d26;
+      --surface-border: #00f0ff;
+      --header-bg: #0c0620;
+      --header-text: #00f0ff;
+      --text: #f8f9ff;
+      --text-muted: #a49bc4;
+      --accent: #fcee0a;
+      --accent-text: #070510;
+      --danger: #ff0055;
+      --btn-sec-bg: rgba(0, 240, 255, 0.12);
+      --btn-sec-text: #00f0ff;
+      --nav-bg: #090616;
+      --radius: 8px;
+      --shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+    }
+
+    /* 7. Matrix Terminal */
+    [data-theme="matrix"] {
+      --bg: #020802;
+      --surface: #071407;
+      --surface-border: #1e6b1e;
+      --header-bg: #051405;
+      --header-text: #39ff14;
+      --text: #b8ffb8;
+      --text-muted: #58a658;
+      --accent: #39ff14;
+      --accent-text: #020802;
+      --danger: #ff3b3b;
+      --btn-sec-bg: rgba(57, 255, 20, 0.1);
+      --btn-sec-text: #39ff14;
+      --nav-bg: #040d04;
+      --radius: 6px;
+      --font: "Courier New", Courier, monospace;
+      --shadow: 0 0 10px rgba(57, 255, 20, 0.12);
+    }
+
+    /* 8. Retro 80s / Synthwave */
+    [data-theme="synthwave"] {
+      --bg: #180c2e;
+      --bg-grad: linear-gradient(180deg, #1b0c36 0%, #2c1252 60%, #1a0b2e 100%);
+      --surface: #251342;
+      --surface-border: #ff2a85;
+      --header-bg: linear-gradient(90deg, #ff2a85 0%, #7b2cbf 100%);
+      --header-text: #fff7ff;
+      --text: #fff4ff;
+      --text-muted: #c9a6e8;
+      --accent: #00f5d4;
+      --accent-text: #180c2e;
+      --danger: #ff2a85;
+      --btn-sec-bg: rgba(255, 42, 133, 0.18);
+      --btn-sec-text: #ffb3d4;
+      --nav-bg: #160a2a;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(255, 42, 133, 0.2);
+    }
+
+    /* 9. OLED True Black */
+    [data-theme="oled-black"] {
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --surface-border: #262626;
+      --header-bg: #000000;
+      --header-text: #FFF000;
+      --text: #ffffff;
+      --text-muted: #9a9a9a;
+      --accent: #FFF000;
+      --accent-text: #000000;
+      --danger: #E60A14;
+      --btn-sec-bg: #1a1a1a;
+      --btn-sec-text: #ffffff;
+      --nav-bg: #000000;
+      --radius: 14px;
+      --shadow: none;
+    }
+
+    /* 10. Paper / E-Ink */
+    [data-theme="paper-eink"] {
+      --bg: #f4f1ea;
+      --surface: #fcfaf5;
+      --surface-border: #1e1e1e;
+      --header-bg: #1e1e1e;
+      --header-text: #fcfaf5;
+      --text: #121212;
+      --text-muted: #4a4a4a;
+      --accent: #121212;
+      --accent-text: #fcfaf5;
+      --danger: #8b0000;
+      --btn-sec-bg: #e7e2d6;
+      --btn-sec-text: #121212;
+      --nav-bg: #fcfaf5;
+      --radius: 6px;
+      --shadow: none;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: 78px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      color: var(--header-text);
+      backdrop-filter: var(--backdrop);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.2px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFF000;
+      color: #0050AA;
+      border: 2.5px solid #E60A14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.62rem;
+      flex-shrink: 0;
+    }
+    .count-badge {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .nav-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--surface-border);
+      backdrop-filter: var(--backdrop);
+    }
+    .nav-switcher button {
+      border: none;
+      padding: 10px;
+      border-radius: calc(var(--radius) - 4px);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .nav-switcher button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 40px 13px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      backdrop-filter: var(--backdrop);
+    }
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--backdrop);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .filiale-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+    }
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.45rem;
+      cursor: pointer;
+      line-height: 1;
+      color: var(--text-muted);
+      padding: 2px 4px;
+    }
+    .fav-btn.is-fav {
+      color: #ffb800;
+    }
+    .city {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 2px 0 4px;
+    }
+    .address {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 9px;
+      align-items: center;
+    }
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      border: 1px solid var(--surface-border);
+      padding: 11px 14px;
+      border-radius: calc(var(--radius) - 2px);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .btn-start {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 11px 14px;
+      border-radius: calc(var(--radius) - 2px);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 40px 16px;
+      font-size: 0.98rem;
+    }
+
+    /* Settings */
+    .setting-group {
+      margin-bottom: 18px;
+    }
+    .setting-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .option-btn {
+      border: 1.5px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 12px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .option-btn.active {
+      border-color: transparent;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--surface-border);
+      backdrop-filter: var(--backdrop);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 60;
+      padding: 6px 4px 10px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .tab-btn .icon {
+      font-size: 1.25rem;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+    }
+    [data-theme="lidl-light"] .tab-btn.active,
+    [data-theme="apple-glass"] .tab-btn.active,
+    [data-theme="material-you"] .tab-btn.active,
+    [data-theme="paper-eink"] .tab-btn.active {
+      color: var(--accent);
+    }
+    [data-theme="vista-aero"] .tab-btn {
+      color: #cce3ff;
+    }
+    [data-theme="vista-aero"] .tab-btn.active {
+      color: #fff000;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">LIDL</div>
+      <span id="appTitle">Lidl Filialen</span>
+    </div>
+    <span class="count-badge" id="countBadge">97</span>
+  </header>
+
+  <main class="container" id="mainView"></main>
+
+  <nav class="bottom-nav">
+    <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+      <span class="icon">📍</span>
+      <span id="navAll">Filie</span>
+    </button>
+    <button class="tab-btn" data-tab="fav" onclick="switchTab('fav')">
+      <span class="icon">⭐</span>
+      <span id="navFav">Ulubione</span>
+    </button>
+    <button class="tab-btn" data-tab="recent" onclick="switchTab('recent')">
+      <span class="icon">🕒</span>
+      <span id="navRecent">Ostatnie</span>
+    </button>
+    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span class="icon">⚙️</span>
+      <span id="navSettings">Ustawienia</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORES = [
+  {
+    "id": "0999",
+    "plz": "03238",
+    "ort": "Finsterwalde",
+    "strasse": "Langer Damm 6",
+    "tel": "03531/7190420"
+  },
+  {
+    "id": "1048",
+    "plz": "01968",
+    "ort": "Senftenberg",
+    "strasse": "Briesker Str. 50",
+    "tel": "03573/6589100"
+  },
+  {
+    "id": "1308",
+    "plz": "01796",
+    "ort": "Pirna",
+    "strasse": "Dresdner Str. 9",
+    "tel": "03501/5710700"
+  },
+  {
+    "id": "1326",
+    "plz": "01279",
+    "ort": "Dresden-Laubegast",
+    "strasse": "Österreicher Str. 2",
+    "tel": "0351/25020720"
+  },
+  {
+    "id": "1345",
+    "plz": "01844",
+    "ort": "Neustadt",
+    "strasse": "Wilhelm-Kaulisch-Str. 29",
+    "tel": "03596/5090210"
+  },
+  {
+    "id": "1491",
+    "plz": "04910",
+    "ort": "Elsterwerda",
+    "strasse": "Schillerstr. 41",
+    "tel": "03533/4890490"
+  },
+  {
+    "id": "1524",
+    "plz": "01109",
+    "ort": "Dresden-Klotzsche",
+    "strasse": "Karl-Marx-Str. 20",
+    "tel": "0351/88876920"
+  },
+  {
+    "id": "1585",
+    "plz": "01917",
+    "ort": "Kamenz",
+    "strasse": "Fichtestr. 2",
+    "tel": "03578/3090560"
+  },
+  {
+    "id": "1665",
+    "plz": "09599",
+    "ort": "Freiberg",
+    "strasse": "Olbernhauer Str. 45",
+    "tel": "03731/6927860"
+  },
+  {
+    "id": "1675",
+    "plz": "01127",
+    "ort": "Dresden",
+    "strasse": "Leipziger Str. 76",
+    "tel": "0351/82146580"
+  },
+  {
+    "id": "1735",
+    "plz": "04720",
+    "ort": "Döbeln",
+    "strasse": "Schlachthofstr. 2",
+    "tel": "03431/6789950"
+  },
+  {
+    "id": "1819",
+    "plz": "09648",
+    "ort": "Mittweida",
+    "strasse": "Bahnhofstr. 8-10",
+    "tel": "03727/9980930"
+  },
+  {
+    "id": "1892",
+    "plz": "01705",
+    "ort": "Freital",
+    "strasse": "Dresdner Str. 112",
+    "tel": "0351/64642950"
+  },
+  {
+    "id": "1972",
+    "plz": "02625",
+    "ort": "Bautzen",
+    "strasse": "Steinstr. 36",
+    "tel": "03591/2739920"
+  },
+  {
+    "id": "1988",
+    "plz": "01219",
+    "ort": "Dresden-Strehlen",
+    "strasse": "Strehlener Platz 1",
+    "tel": "0351/46676900"
+  },
+  {
+    "id": "1990",
+    "plz": "04720",
+    "ort": "Döbeln",
+    "strasse": "Dresdner Str. 30",
+    "tel": "03431/6021860"
+  },
+  {
+    "id": "2083",
+    "plz": "01662",
+    "ort": "Meißen-Cölln",
+    "strasse": "Fabrikstr. 11",
+    "tel": "03521/7190740"
+  },
+  {
+    "id": "2128",
+    "plz": "04736",
+    "ort": "Waldheim",
+    "strasse": "Hauptstr. 5",
+    "tel": "034327/679820"
+  },
+  {
+    "id": "2144",
+    "plz": "01561",
+    "ort": "Lampertswalde",
+    "strasse": "Am Mart 1",
+    "tel": "035248/225170"
+  },
+  {
+    "id": "3015",
+    "plz": "01129",
+    "ort": "Dresden-Trachenberge",
+    "strasse": "Großenhainer Str. 156",
+    "tel": "0351/84389880"
+  },
+  {
+    "id": "3081",
+    "plz": "01445",
+    "ort": "Radebeul-West",
+    "strasse": "Meißner Str. 252",
+    "tel": "0351/79566910"
+  },
+  {
+    "id": "3096",
+    "plz": "01454",
+    "ort": "Radeberg",
+    "strasse": "Oberstr. 10",
+    "tel": "03528/4160820"
+  },
+  {
+    "id": "3132",
+    "plz": "01108",
+    "ort": "Dresden-Weixdorf",
+    "strasse": "Königsbrücker Landstr. 30",
+    "tel": "0351/88876900"
+  },
+  {
+    "id": "3157",
+    "plz": "01157",
+    "ort": "Dresden-Cotta",
+    "strasse": "Cossebauder Str. 6",
+    "tel": "0351/42438070"
+  },
+  {
+    "id": "3193",
+    "plz": "01109",
+    "ort": "Dresden-Hellerau",
+    "strasse": "Ludwig-Kossuth-Str. 49",
+    "tel": "0351/81160360"
+  },
+  {
+    "id": "3206",
+    "plz": "09116",
+    "ort": "Chemnitz",
+    "strasse": "Limbacher Str. 31",
+    "tel": "0371/33463990"
+  },
+  {
+    "id": "3273",
+    "plz": "01896",
+    "ort": "Pulsnitz",
+    "strasse": "Kamenzer Str. 23",
+    "tel": "035955/749780"
+  },
+  {
+    "id": "3319",
+    "plz": "01445",
+    "ort": "Radebeul-Ost",
+    "strasse": "Meißner Str. 41",
+    "tel": "0351/31403970"
+  },
+  {
+    "id": "3347",
+    "plz": "01796",
+    "ort": "Pirna-Copitz",
+    "strasse": "Rudolf-Renner-Str. 10",
+    "tel": "03501/5850140"
+  },
+  {
+    "id": "3348",
+    "plz": "02625",
+    "ort": "Bautzen",
+    "strasse": "Neusalzaer Str. 39a",
+    "tel": "03591/2796580"
+  },
+  {
+    "id": "3372",
+    "plz": "01945",
+    "ort": "Ruhland",
+    "strasse": "Berliner Str. 1",
+    "tel": "035752/509160"
+  },
+  {
+    "id": "3380",
+    "plz": "09669",
+    "ort": "Frankenberg",
+    "strasse": "Chemnitzer Str. 59",
+    "tel": "037206/880460"
+  },
+  {
+    "id": "3448",
+    "plz": "04758",
+    "ort": "Oschatz",
+    "strasse": "Altmarkt 17-18",
+    "tel": "03435/9359960"
+  },
+  {
+    "id": "3482",
+    "plz": "01855",
+    "ort": "Sebnitz",
+    "strasse": "Gartenstr. 1",
+    "tel": "035971/809730"
+  },
+  {
+    "id": "3516",
+    "plz": "01612",
+    "ort": "Nünchritz",
+    "strasse": "Meißner Str. 2d",
+    "tel": "035265/649940"
+  },
+  {
+    "id": "3517",
+    "plz": "01609",
+    "ort": "Gröditz",
+    "strasse": "Hauptstr. 77c",
+    "tel": "035263/459450"
+  },
+  {
+    "id": "3552",
+    "plz": "01097",
+    "ort": "Dresden",
+    "strasse": "Hansastr. 50",
+    "tel": "0351/89960890"
+  },
+  {
+    "id": "3576",
+    "plz": "01662",
+    "ort": "Meißen-Altstadt",
+    "strasse": "Poststr. 11",
+    "tel": "03521/4092890"
+  },
+  {
+    "id": "3636",
+    "plz": "01217",
+    "ort": "Dresden-Zschertnitz",
+    "strasse": "Südhöhe 38",
+    "tel": "0351/40356680"
+  },
+  {
+    "id": "3637",
+    "plz": "04808",
+    "ort": "Wurzen",
+    "strasse": "Dresdener Str. 7",
+    "tel": "03425/8579150"
+  },
+  {
+    "id": "3655",
+    "plz": "01689",
+    "ort": "Weinböhla",
+    "strasse": "Dresdner Str. 16",
+    "tel": "035243/477590"
+  },
+  {
+    "id": "3660",
+    "plz": "01307",
+    "ort": "Dresden-Striesen-Süd",
+    "strasse": "Comeniusplatz 2",
+    "tel": "0351/45693980"
+  },
+  {
+    "id": "3742",
+    "plz": "01169",
+    "ort": "Dresden-Gorbitz",
+    "strasse": "Omsewitzer Ring 45",
+    "tel": "0351/41373860"
+  },
+  {
+    "id": "3774",
+    "plz": "01809",
+    "ort": "Heidenau",
+    "strasse": "Gabelsberger Str. 8",
+    "tel": "03529/5290890"
+  },
+  {
+    "id": "3814",
+    "plz": "01477",
+    "ort": "Arnsdorf",
+    "strasse": "Stolpener Str. 14",
+    "tel": "035200/299320"
+  },
+  {
+    "id": "3838",
+    "plz": "04838",
+    "ort": "Eilenburg",
+    "strasse": "Ziegelstraße 4",
+    "tel": "03423/7017770"
+  },
+  {
+    "id": "3854",
+    "plz": "02994",
+    "ort": "Bernsdorf",
+    "strasse": "Am Ankerglasplatz 8",
+    "tel": "035723/489150"
+  },
+  {
+    "id": "3865",
+    "plz": "04683",
+    "ort": "Naunhof",
+    "strasse": "Brandiser Straße 88",
+    "tel": "034293/477810"
+  },
+  {
+    "id": "3908",
+    "plz": "01324",
+    "ort": "Dresden-Bühlau",
+    "strasse": "Bautzner Landstr. 112",
+    "tel": "0351/31417220"
+  },
+  {
+    "id": "3918",
+    "plz": "01587",
+    "ort": "Riesa",
+    "strasse": "August-Bebel-Str. 2",
+    "tel": "03525/5294730"
+  },
+  {
+    "id": "3943",
+    "plz": "01723",
+    "ort": "Wilsdruff",
+    "strasse": "Freiberger Allee 56",
+    "tel": "035204/393610"
+  },
+  {
+    "id": "3946",
+    "plz": "03159",
+    "ort": "Döbern",
+    "strasse": "Aufbaustr. 17",
+    "tel": "035600/239350"
+  },
+  {
+    "id": "3969",
+    "plz": "02991",
+    "ort": "Lauta",
+    "strasse": "Senftenberger Str. 1",
+    "tel": "035722/939450"
+  },
+  {
+    "id": "3970",
+    "plz": "09111",
+    "ort": "Chemnitz",
+    "strasse": "Eckstr. 4",
+    "tel": "0371/44453970"
+  },
+  {
+    "id": "5013",
+    "plz": "02730",
+    "ort": "Ebersbach",
+    "strasse": "Bautzner Str. 27",
+    "tel": "03586/3690370"
+  },
+  {
+    "id": "5035",
+    "plz": "04860",
+    "ort": "Torgau",
+    "strasse": "Warschauer Str. 9b",
+    "tel": "03421/7376900"
+  },
+  {
+    "id": "5066",
+    "plz": "02826",
+    "ort": "Görlitz",
+    "strasse": "Christoph-Lüders-Str. 32",
+    "tel": "03581/4293390"
+  },
+  {
+    "id": "5077",
+    "plz": "02943",
+    "ort": "Boxberg",
+    "strasse": "Friedensstr. 77",
+    "tel": "035774/559640"
+  },
+  {
+    "id": "5186",
+    "plz": "01900",
+    "ort": "Großröhrsdorf",
+    "strasse": "Pulsnitzer Str. 13",
+    "tel": "035952/429990"
+  },
+  {
+    "id": "5210",
+    "plz": "09661",
+    "ort": "Hainichen",
+    "strasse": "August-Bebel-Str. 1",
+    "tel": "037207/656170"
+  },
+  {
+    "id": "5346",
+    "plz": "04874",
+    "ort": "Belgern",
+    "strasse": "Bahnhofstr. 10a",
+    "tel": "034224/469890"
+  },
+  {
+    "id": "5366",
+    "plz": "01983",
+    "ort": "Großräschen",
+    "strasse": "Freienhufener Str. 21 a",
+    "tel": "035753/691420"
+  },
+  {
+    "id": "5395",
+    "plz": "02708",
+    "ort": "Löbau",
+    "strasse": "Poststr. 7",
+    "tel": "03585/4137990"
+  },
+  {
+    "id": "5450",
+    "plz": "01558",
+    "ort": "Großenhain",
+    "strasse": "Radeburger Str. 5",
+    "tel": "03522/5295890"
+  },
+  {
+    "id": "5457",
+    "plz": "09557",
+    "ort": "Flöha",
+    "strasse": "Augustusburger Str. 92-94",
+    "tel": "03726/7928650"
+  },
+  {
+    "id": "5476",
+    "plz": "01936",
+    "ort": "Königsbrück",
+    "strasse": "Weißbacher Str. 28",
+    "tel": "035795/369490"
+  },
+  {
+    "id": "5518",
+    "plz": "09117",
+    "ort": "Chemnitz-Siegmar",
+    "strasse": "Zwickauer Str. 391-393",
+    "tel": "0371/27816470"
+  },
+  {
+    "id": "5592",
+    "plz": "04924",
+    "ort": "Bad Liebenwerda",
+    "strasse": "Dresdener Str. 29",
+    "tel": "035341/238080"
+  },
+  {
+    "id": "5606",
+    "plz": "02827",
+    "ort": "Görlitz-Rauschwalde",
+    "strasse": "Reichenbacher Str. 53 b",
+    "tel": "03581/7502160"
+  },
+  {
+    "id": "5657",
+    "plz": "01979",
+    "ort": "Lauchhammer",
+    "strasse": "Gerhart-Hauptmann Str. 6",
+    "tel": "03574/4666930"
+  },
+  {
+    "id": "5689",
+    "plz": "09116",
+    "ort": "Chemnitz-Altendorf",
+    "strasse": "Limbacher Str. 208",
+    "tel": "0371/26212330"
+  },
+  {
+    "id": "5773",
+    "plz": "03130",
+    "ort": "Spremberg",
+    "strasse": "Heinrichstr. 17",
+    "tel": "03563/6089120"
+  },
+  {
+    "id": "5780",
+    "plz": "09120",
+    "ort": "Chemnitz-Helbersdorf",
+    "strasse": "Paul-Bertz-Str. 14",
+    "tel": "0371/26220300"
+  },
+  {
+    "id": "5798",
+    "plz": "01069",
+    "ort": "Dresden-Seevorstadt",
+    "strasse": "Wiener Platz 4",
+    "tel": "0351/25300980"
+  },
+  {
+    "id": "5916",
+    "plz": "01877",
+    "ort": "Bischofswerda",
+    "strasse": "Friedrich-List-Straße 2",
+    "tel": "03594/7791250"
+  },
+  {
+    "id": "5917",
+    "plz": "02977",
+    "ort": "Hoyerswerda",
+    "strasse": "Schulstraße 2a",
+    "tel": "03571/6084130"
+  },
+  {
+    "id": "5933",
+    "plz": "02943",
+    "ort": "Weißwasser",
+    "strasse": "Bautzener Straße 31",
+    "tel": "03576/2177010"
+  },
+  {
+    "id": "5985",
+    "plz": "01471",
+    "ort": "Radeburg",
+    "strasse": "Lindenweg 1",
+    "tel": "035208/396090"
+  },
+  {
+    "id": "6089",
+    "plz": "09126",
+    "ort": "Chemnitz",
+    "strasse": "Zschopauer Straße 184",
+    "tel": "0371/36769660"
+  },
+  {
+    "id": "6094",
+    "plz": "01814",
+    "ort": "Bad Schandau",
+    "strasse": "Dresdner Straße 15",
+    "tel": "035022/926880"
+  },
+  {
+    "id": "6405",
+    "plz": "01744",
+    "ort": "Dippoldiswalde",
+    "strasse": "Alte Altenberger Str. 36",
+    "tel": "03504/6288240"
+  },
+  {
+    "id": "6610",
+    "plz": "01904",
+    "ort": "Neukirch",
+    "strasse": "Am Ostbahnhof 5 A",
+    "tel": "035951/186200"
+  },
+  {
+    "id": "6620",
+    "plz": "09526",
+    "ort": "Olbernhau",
+    "strasse": "Grünthaler Straße 87",
+    "tel": "037360/660620"
+  },
+  {
+    "id": "6817",
+    "plz": "03253",
+    "ort": "Doberlug-Kirchhain",
+    "strasse": "Bahnhofsallee 10",
+    "tel": "035322/689590"
+  },
+  {
+    "id": "7036",
+    "plz": "01187",
+    "ort": "Dresden-Plauen",
+    "strasse": "Chemnitzer Straße 68",
+    "tel": "0351/20251140"
+  },
+  {
+    "id": "7054",
+    "plz": "09247",
+    "ort": "Chemnitz-Röhrsdorf",
+    "strasse": "Ringstraße 54",
+    "tel": "03722/8905850"
+  },
+  {
+    "id": "8652",
+    "plz": "09120",
+    "ort": "Chemnitz-Altchemnitz",
+    "strasse": "Wilhelm-Raabe-Str. 52",
+    "tel": "0371/52039230"
+  },
+  {
+    "id": "8827",
+    "plz": "01097",
+    "ort": "Dresden-Innere Neustadt",
+    "strasse": "Schlesischer Platz 1",
+    "tel": "0351/56355850"
+  },
+  {
+    "id": "8836",
+    "plz": "04741",
+    "ort": "Roßwein",
+    "strasse": "Döbelner Str. 71",
+    "tel": "034322/669860"
+  },
+  {
+    "id": "8845",
+    "plz": "02763",
+    "ort": "Zittau-Süd",
+    "strasse": "Kantstr. 31",
+    "tel": "03583/5865850"
+  },
+  {
+    "id": "8847",
+    "plz": "01277",
+    "ort": "Dresden-Seidnitz",
+    "strasse": "Bodenbacher Str. 62a",
+    "tel": "0351/25020680"
+  },
+  {
+    "id": "8849",
+    "plz": "01159",
+    "ort": "Dresden-Friedrichstadt",
+    "strasse": "Löbtauer Str. 26",
+    "tel": "0351/65647850"
+  },
+  {
+    "id": "8851",
+    "plz": "01239",
+    "ort": "Dresden-Prohlis",
+    "strasse": "Georg-Palitzsch-Str. 16",
+    "tel": "0351/27293460"
+  },
+  {
+    "id": "8854",
+    "plz": "01069",
+    "ort": "Dresden-Südvorstadt",
+    "strasse": "Budapester Str. 26a",
+    "tel": "0351/47583970"
+  },
+  {
+    "id": "8855",
+    "plz": "01257",
+    "ort": "Dresden-Leuben",
+    "strasse": "Pirnaer Landstr. 183a",
+    "tel": "0351/20250590"
+  },
+  {
+    "id": "8856",
+    "plz": "01309",
+    "ort": "Dresden-Striesen",
+    "strasse": "Schandauer Str. 22a",
+    "tel": "0351/31589990"
+  },
+  {
+    "id": "8857",
+    "plz": "01587",
+    "ort": "Riesa",
+    "strasse": "Lange Str. 46",
+    "tel": "03525/5290610"
+  }
+];
+
+    const I18N = {
+      pl: {
+        appTitle: "Lidl Filialen",
+        navAll: "Filie",
+        navFav: "Ulubione",
+        navRecent: "Ostatnie",
+        navSettings: "Ustawienia",
+        searchPlaceholder: "Szukaj filii, miasta, kodu lub ulicy...",
+        call: "Zadzwoń",
+        start: "Start / Nawiguj",
+        noResults: "Brak pasujących filii.",
+        noFav: "Nie masz jeszcze ulubionych filii. Kliknij gwiazdkę przy sklepie.",
+        noRecent: "Brak ostatnich tras. Kliknij Start przy wybranej filii.",
+        settingsLang: "Język interfejsu",
+        settingsNav: "Domyślna nawigacja",
+        settingsTheme: "Styl (motyw aplikacji)",
+        clearRecent: "Wyczyść historię ostatnich",
+        clearedMsg: "Historia została wyczyszczona."
+      },
+      de: {
+        appTitle: "Lidl Filialen",
+        navAll: "Filialen",
+        navFav: "Favoriten",
+        navRecent: "Letzte",
+        navSettings: "Einstellungen",
+        searchPlaceholder: "Filiale, Ort, PLZ oder Straße suchen...",
+        call: "Anrufen",
+        start: "Start / Navigieren",
+        noResults: "Keine passenden Filialen gefunden.",
+        noFav: "Noch keine Favoriten gespeichert. Tippe auf den Stern bei einer Filiale.",
+        noRecent: "Noch keine letzten Routen. Tippe bei einer Filiale auf Start.",
+        settingsLang: "Sprache der App",
+        settingsNav: "Standard-Navigation",
+        settingsTheme: "Stil (App-Design)",
+        clearRecent: "Verlauf löschen",
+        clearedMsg: "Verlauf wurde gelöscht."
+      }
+    };
+
+    const THEMES = [
+      { id: "lidl-dark", label: "Lidl Dark" },
+      { id: "lidl-light", label: "Lidl Light" },
+      { id: "apple-glass", label: "Apple (iOS Glass)" },
+      { id: "vista-aero", label: "Windows Vista Aero" },
+      { id: "material-you", label: "Material You" },
+      { id: "cyberpunk", label: "Cyberpunk / Neon" },
+      { id: "matrix", label: "Matrix Terminal" },
+      { id: "synthwave", label: "Retro 80s / Synthwave" },
+      { id: "oled-black", label: "OLED True Black" },
+      { id: "paper-eink", label: "Paper / E-Ink" }
+    ];
+
+    let state = {
+      tab: "all",
+      query: "",
+      lang: localStorage.getItem("lidl_lang") || "pl",
+      navApp: localStorage.getItem("lidl_nav") || "google",
+      theme: localStorage.getItem("lidl_theme") || "lidl-dark",
+      favs: JSON.parse(localStorage.getItem("lidl_favs") || "[]"),
+      recent: JSON.parse(localStorage.getItem("lidl_recent") || "[]")
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.pl[key];
+    }
+
+    function applyTheme(themeId) {
+      state.theme = themeId;
+      document.documentElement.setAttribute("data-theme", themeId);
+      localStorage.setItem("lidl_theme", themeId);
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      localStorage.setItem("lidl_lang", lang);
+      document.documentElement.lang = lang;
+      updateChrome();
+      render();
+    }
+
+    function setNavApp(navApp) {
+      state.navApp = navApp;
+      localStorage.setItem("lidl_nav", navApp);
+      render();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function toggleFav(id) {
+      const idx = state.favs.indexOf(id);
+      if (idx >= 0) state.favs.splice(idx, 1);
+      else state.favs.push(id);
+      localStorage.setItem("lidl_favs", JSON.stringify(state.favs));
+      render();
+    }
+
+    function buildNavUrl(store) {
+      const fullAddr = `${store.strasse}, ${store.plz} ${store.ort}, Germany`;
+      const q = encodeURIComponent(fullAddr);
+      if (state.navApp === "tomtom") {
+        return `geo:0,0?q=${q}`;
+      }
+      return `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`;
+    }
+
+    function openStore(id) {
+      const store = STORES.find(s => s.id === id);
+      if (!store) return;
+      state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 15);
+      localStorage.setItem("lidl_recent", JSON.stringify(state.recent));
+      window.open(buildNavUrl(store), "_blank");
+    }
+
+    function clearRecent() {
+      state.recent = [];
+      localStorage.setItem("lidl_recent", "[]");
+      alert(t("clearedMsg"));
+      render();
+    }
+
+    function updateChrome() {
+      document.getElementById("appTitle").textContent = t("appTitle");
+      document.getElementById("navAll").textContent = t("navAll");
+      document.getElementById("navFav").textContent = t("navFav");
+      document.getElementById("navRecent").textContent = t("navRecent");
+      document.getElementById("navSettings").textContent = t("navSettings");
+    }
+
+    function renderCards(list) {
+      if (!list.length) {
+        const msg = state.tab === "fav" ? t("noFav") : state.tab === "recent" ? t("noRecent") : t("noResults");
+        return `<div class="empty-state">${msg}</div>`;
+      }
+      return list.map(s => {
+        const isFav = state.favs.includes(s.id);
+        const telClean = s.tel.replace(/[^0-9+]/g, "");
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="filiale-badge">#${s.id}</span>
+              <button class="fav-btn ${isFav ? "is-fav" : ""}" onclick="toggleFav('${s.id}')" aria-label="Favorite">
+                ${isFav ? "★" : "☆"}
+              </button>
+            </div>
+            <div class="city">${s.ort}</div>
+            <div class="address">📍 ${s.plz}, ${s.strasse}</div>
+            <div class="card-actions">
+              <a class="btn-call" href="tel:${telClean}">📞 ${t("call")}</a>
+              <button class="btn-start" onclick="openStore('${s.id}')">🧭 ${t("start")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      const main = document.getElementById("mainView");
+      const badge = document.getElementById("countBadge");
+
+      if (state.tab === "settings") {
+        badge.textContent = "⚙️";
+        main.innerHTML = `
+          <div class="card setting-group">
+            <div class="setting-title">🌐 ${t("settingsLang")}</div>
+            <div class="lang-grid">
+              <button class="option-btn ${state.lang === "pl" ? "active" : ""}" onclick="setLang('pl')">🇵🇱 Polski</button>
+              <button class="option-btn ${state.lang === "de" ? "active" : ""}" onclick="setLang('de')">🇩🇪 Deutsch</button>
+            </div>
+          </div>
+          <div class="card setting-group">
+            <div class="setting-title">🧭 ${t("settingsNav")}</div>
+            <div class="lang-grid">
+              <button class="option-btn ${state.navApp === "google" ? "active" : ""}" onclick="setNavApp('google')">Google Maps</button>
+              <button class="option-btn ${state.navApp === "tomtom" ? "active" : ""}" onclick="setNavApp('tomtom')">TomTom / Geo</button>
+            </div>
+          </div>
+          <div class="card setting-group">
+            <div class="setting-title">🎨 ${t("settingsTheme")}</div>
+            <div class="theme-grid">
+              ${THEMES.map(th => `
+                <button class="option-btn ${state.theme === th.id ? "active" : ""}" onclick="applyTheme('${th.id}'); render();">
+                  ${th.label}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="card">
+            <button class="option-btn" style="width:100%;" onclick="clearRecent()">🗑️ ${t("clearRecent")}</button>
+          </div>
+        `;
+        return;
+      }
+
+      let list = STORES;
+      if (state.tab === "fav") {
+        list = STORES.filter(s => state.favs.includes(s.id));
+      } else if (state.tab === "recent") {
+        list = state.recent.map(id => STORES.find(s => s.id === id)).filter(Boolean);
+      }
+
+      const q = state.query.trim().toLowerCase();
+      if (q) {
+        list = list.filter(s =>
+          s.id.toLowerCase().includes(q) ||
+          s.plz.toLowerCase().includes(q) ||
+          s.ort.toLowerCase().includes(q) ||
+          s.strasse.toLowerCase().includes(q)
+        );
+      }
+
+      badge.textContent = list.length;
+
+      main.innerHTML = `
+        <div class="nav-switcher">
+          <button class="${state.navApp === "google" ? "active" : ""}" onclick="setNavApp('google')">Google Maps</button>
+          <button class="${state.navApp === "tomtom" ? "active" : ""}" onclick="setNavApp('tomtom')">TomTom / Geo</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" value="${state.query.replace(/"/g, '&quot;')}" placeholder="${t("searchPlaceholder")}" />
+          <button class="clear-btn" id="clearSearchBtn" style="display:${state.query ? 'block' : 'none'}" onclick="state.query=''; render();">✕</button>
+        </div>
+        <div id="cardsWrap">${renderCards(list)}</div>
+      `;
+
+      const input = document.getElementById("searchInput");
+      input.addEventListener("input", e => {
+        state.query = e.target.value;
+        const pos = e.target.selectionStart;
+        document.getElementById("clearSearchBtn").style.display = state.query ? "block" : "none";
+        const q2 = state.query.trim().toLowerCase();
+        let filtered = STORES;
+        if (state.tab === "fav") filtered = STORES.filter(s => state.favs.includes(s.id));
+        if (state.tab === "recent") filtered = state.recent.map(id => STORES.find(s => s.id === id)).filter(Boolean);
+        if (q2) {
+          filtered = filtered.filter(s =>
+            s.id.toLowerCase().includes(q2) ||
+            s.plz.toLowerCase().includes(q2) ||
+            s.ort.toLowerCase().includes(q2) ||
+            s.strasse.toLowerCase().includes(q2)
+          );
+        }
+        document.getElementById("countBadge").textContent = filtered.length;
+        document.getElementById("cardsWrap").innerHTML = renderCards(filtered);
+        input.setSelectionRange(pos, pos);
+      });
+    }
+
+    applyTheme(state.theme);
+    updateChrome();
+    render();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
